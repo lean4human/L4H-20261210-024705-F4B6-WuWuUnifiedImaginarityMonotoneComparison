@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one gives the trace-one scalar state. Rank-deficient density matrices meet IsDensity whenever their eigenvalues are nonnegative and sum to one.",
+      "clause": "dimension-and-density",
+      "conclusion": "The comparison applies to each admissible rho in each positive dimension in the chosen basis. The arbitrary qubit question follows by instantiation at d = 2.",
+      "definitions": "A state is a complex matrix indexed by Fin d in the fixed orthonormal basis. IsDensity requires positive semidefiniteness and complex trace equal to one.",
+      "dependencies": "The basis identification preserves positivity and trace and transports entrywise conjugation as defined by that basis. No basis-invariance assumption is needed.",
+      "hypotheses": "The source’s quantum state comes with positivity and trace one. A choice of orthonormal basis identifies the given d-dimensional space with the coordinate complex matrix space.",
+      "nonvacuity": "The normalized identity is a density matrix in every positive dimension and the projection onto a coordinate basis vector furnishes a pure state.",
+      "quantifiers": "The conjecture quantifies over every quantum state in the finite-dimensional setting of section 2. Target lines 30–33 explicitly quantify every natural d with 1 <= d.",
+      "scope_and_credit": "Section 2 p. 2 defines the finite-dimensional setup. The universal state scope is from Wu and Wu’s Example 1 on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A real density matrix is fixed by conjugation, including the unique d = 1 density matrix. Complex Hermitian states can have nonreal off-diagonal entries.",
+      "clause": "conjugation-and-free-states",
+      "conclusion": "This representation gives the source’s conjugate argument for M^H and exactly the source’s admissible real-state set for M^E.",
+      "definitions": "For complex entries star is ordinary conjugation, which fixes precisely the real entries. Thus entrywiseConj sigma = sigma on a density matrix is Definition 1’s real-state condition.",
+      "dependencies": "The coordinate basis identification and the characterization of the fixed points of complex conjugation establish equality of the two free-state domains.",
+      "hypotheses": "The same fixed orthonormal basis is used throughout. The optimized competitor must satisfy IsDensity in addition to the equation fixing its entries.",
+      "nonvacuity": "The normalized identity has real entries and belongs to the free-state set in each admissible dimension.",
+      "quantifiers": "Conjugation acts on every matrix entry. Freedom is tested entry by entry on the competing density matrix sigma used in Target lines 24–26.",
+      "scope_and_credit": "The basis and conjugate notation are from section 2 p. 2. Definition 1 and Eq. (1) on p. 3 specify the real states and credit reference [43].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At beta = 1 Eq. (7) agrees with Eq. (9). The exponent on either matrix is positive, so zero eigenvalues cause no singular power.",
+      "clause": "unified-divergence",
+      "conclusion": "The Lean expression has the same real value as Eq. (7), with denominator (alpha minus one) times beta and the same order of the matrix arguments.",
+      "definitions": "The trace is of the matrix product of spectral powers with exponents alpha and 1 minus alpha. Its nonnegative real value is raised to beta before subtracting one and dividing.",
+      "dependencies": "For positive semidefinite A and B, trace(AB) equals the trace of the positive semidefinite matrix B^(1/2) A B^(1/2) by cyclicity, so taking its real part preserves the value.",
+      "hypotheses": "Positivity of both matrices and 0 < alpha < 1 give positive semidefinite spectral factors. The denominator is strictly negative since alpha < 1 and beta > 0.",
+      "nonvacuity": "At rho = sigma the overlap is trace rho, which is one. At zero overlap the positive beta power is zero and the denominator remains nonzero.",
+      "quantifiers": "For each pair of density matrices in the same dimension, the displayed expression is evaluated at every alpha and beta in the conjecture’s intervals.",
+      "scope_and_credit": "The formula is Definition 4, Eq. (7), p. 4, which Wu and Wu attribute to reference [60]. The relevant branch and beta = 1 agree on the target domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If rho has real entries, the conjugate equals rho and the divergence vanishes. The same evaluation is defined for singular rho.",
+      "clause": "conjugate-monotone",
+      "conclusion": "The frozen definition is precisely the M^H value of section 3, Eq. (13), at the parameters and state used in the final comparison.",
+      "definitions": "imaginarityH evaluates the unified divergence from rho to entrywiseConj rho, using the first and second arguments in the order in Eq. (13).",
+      "dependencies": "The preserved density property and the real-trace bridge for the unified divergence allow Eq. (13) to be evaluated using Lean’s real scalar.",
+      "hypotheses": "Entrywise conjugation in the given basis preserves positive semidefiniteness and conjugates the trace, which here equals the real number one.",
+      "nonvacuity": "The conjugate argument is a uniquely specified density matrix for every input, so the definition involves no existential selection.",
+      "quantifiers": "For each admissible rho, alpha and beta, this divergence is evaluated once with its second argument determined by rho.",
+      "scope_and_credit": "Wu and Wu define this conjugate-state quantity in section 3, Eq. (13), p. 5. The target uses the quantity as a comparison term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive power 1 minus alpha is continuous at zero eigenvalues, as is the beta power at zero overlap. The domain includes singular free states and beta = 1.",
+      "clause": "real-state-monotone",
+      "conclusion": "Continuity on that nonempty compact set implies the infimum is attained and equals the minimum of the entire divergence in Eq. (20).",
+      "definitions": "The set-builder in imaginarityE is the image of the real density matrices under the divergence from rho. Its sInf is the real infimum of this image.",
+      "dependencies": "For fixed alpha, uniformly approximate t^(1-alpha) on [0,1] by polynomials to obtain matrix power continuity via spectral calculus. Trace, positive beta power and division by the fixed nonzero denominator preserve continuity.",
+      "hypotheses": "The real density matrices are closed by positivity, trace and reality constraints and bounded since their eigenvalues lie in [0,1]. Thus the domain is compact in finite dimension.",
+      "nonvacuity": "The normalized identity I/d supplies a competitor in all allowed dimensions and compactness of the image ensures a real lower bound.",
+      "quantifiers": "For each fixed admissible rho, alpha and beta, the real value set runs over every density matrix sigma fixed by conjugation.",
+      "scope_and_credit": "Eq. (20) is Wu and Wu’s second monotone on p. 9. The equality of the minimum and infimum is an explanatory correspondence for the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposition includes all qubits and the one-axis Bloch family, as well as dimension one, singular states and beta = 1.",
+      "clause": "universal-comparison",
+      "conclusion": "The paper’s M^H >= M^E is exactly the Lean order imaginarityE <= imaginarityH after exchanging the sides of the relation.",
+      "definitions": "Both sides use the same state and parameter pair. The left side is the optimized free-state quantity and the right side is the specified conjugate-state quantity.",
+      "dependencies": "Matching the claim uses the basis, conjugation, density, divergence and minimum correspondence in the earlier clauses. No claim about the identity of optimizers is needed.",
+      "hypotheses": "The dimension is positive, rho is a density matrix, the alpha interval is open and the beta interval includes one and excludes zero, as in Example 1.",
+      "nonvacuity": "For example the normalized identity at alpha = 1/2 and beta = 1 is an admissible instance in every positive dimension.",
+      "quantifiers": "The target universally binds d, rho, alpha and beta. For each allowed d and density rho it ranges over all alpha in Ioo (0,1) and all beta in Ioc (0,1).",
+      "scope_and_credit": "Wu and Wu conjecture the universal inequality on p. 14. Their Remark 3 handles a specific qubit family. The fixed TrureTuring declaration gives a later proof of the universal comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86c293aa16b39da0a9c0e2c32f1e9be91e649df04411a2327fd0be70c857b353",
+  "repository": "lean4human/L4H-20261210-024705-F4B6-WuWuUnifiedImaginarityMonotoneComparison",
+  "reviewer_operation": "site-review-Xz5GLRaGbaQajwRwjeEk3UNo_owiDIerZITMpjuAWwU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full conjecture paragraph of section 4, Example 1, p. 14 was checked together with the finite-dimensional setup and Definition 1, Eq. (7), Eq. (13), and Eq. (20). The frozen manuscript and Lean include the fixed basis through coordinates, all positive dimensions, all density matrices, both parameter intervals, the conjugate and real-state optimized divergences, and the complete inequality in the stated direction. The qubit comparison is the d = 2 specialization of the same proposition. Trace reality and compact attainment justify the two representation choices in Lean.",
+  "source_digest": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739",
+  "target_id": "proposition"
+}

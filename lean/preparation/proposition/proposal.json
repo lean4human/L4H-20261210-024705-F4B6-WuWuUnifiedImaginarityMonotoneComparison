@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 1$, fix an orthonormal basis of $\\mathbb C^d$. Let $\\rho$ be any density matrix, let $\\bar\\rho$ denote its entrywise complex conjugate in that basis, and let $\\mathcal F_d$ be the set of density matrices whose entries in that basis are real. For real parameters $0<\\alpha<1$ and $0<\\beta\\le 1$, define",
+      "id": "dimension-and-density",
+      "lean_fragment": "def WuWuUnifiedImaginarity.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d\\ge 1$, fix an orthonormal basis of $\\mathbb C^d$. Let $\\rho$ be any density matrix, let $\\bar\\rho$ denote its entrywise complex conjugate in that basis, and let $\\mathcal F_d$ be the set of density matrices whose entries in that basis are real. For real parameters $0<\\alpha<1$ and $0<\\beta\\le 1$, define",
+      "id": "conjugation-and-free-states",
+      "lean_fragment": "noncomputable def WuWuUnifiedImaginarity.entrywiseConj {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => star (ρ i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{\\alpha,\\beta}(\\rho\\Vert\\sigma)\n&=\\frac{\\bigl(\\operatorname{tr}(\\rho^\\alpha\\sigma^{1-\\alpha})\\bigr)^\\beta-1}{(\\alpha-1)\\beta},\\\\",
+      "id": "unified-divergence",
+      "lean_fragment": "noncomputable def WuWuUnifiedImaginarity.unifiedDivergence {d : ℕ} (α β : ℝ)\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (((ρ ^ α * σ ^ (1 - α)).trace.re) ^ β - 1) / ((α - 1) * β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M^H_{\\alpha,\\beta}(\\rho)&=D_{\\alpha,\\beta}(\\rho\\Vert\\bar\\rho),\\\\",
+      "id": "conjugate-monotone",
+      "lean_fragment": "noncomputable def WuWuUnifiedImaginarity.imaginarityH {d : ℕ} (α β : ℝ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  WuWuUnifiedImaginarity.unifiedDivergence α β ρ (WuWuUnifiedImaginarity.entrywiseConj ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M^E_{\\alpha,\\beta}(\\rho)&=\\inf_{\\sigma\\in\\mathcal F_d}D_{\\alpha,\\beta}(\\rho\\Vert\\sigma).",
+      "id": "real-state-monotone",
+      "lean_fragment": "noncomputable def WuWuUnifiedImaginarity.imaginarityE {d : ℕ} (α β : ℝ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  sInf {x | ∃ σ, WuWuUnifiedImaginarity.IsDensity σ ∧\n    WuWuUnifiedImaginarity.entrywiseConj σ = σ ∧\n    x = WuWuUnifiedImaginarity.unifiedDivergence α β ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wu and Wu conjecture that for every such dimension, state and parameter pair,\n\n$$\nM^E_{\\alpha,\\beta}(\\rho)\\le M^H_{\\alpha,\\beta}(\\rho).\n$$",
+      "id": "universal-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 1 ≤ d → ∀ ρ : Matrix (Fin d) (Fin d) ℂ, IsDensity ρ →\n    ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ β ∈ Set.Ioc (0 : ℝ) 1,\n      imaginarityE α β ρ ≤ imaginarityH α β ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f7bfe94db7e7268bd39a84423b6bce9093894b0",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the basis-relative real states, the spectral divergence and the two parameter intervals, and asks for their universal comparison in the direction stated by Wu and Wu.",
+      "credit": "Chuanfa Wu and Zhaoqi Wu posed the conjecture in Example 1 of arXiv:2506.09799v1. The registered TrureTuring theorem gives the subsequent formal comparison for the same range.",
+      "motivation": "The comparison bounds an optimization over all real density matrices by a divergence to a specified conjugate state, with the same bound in every finite positive dimension.",
+      "statement": "For each integer $d\\ge 1$, fix an orthonormal basis of $\\mathbb C^d$. Let $\\rho$ be any density matrix, let $\\bar\\rho$ denote its entrywise complex conjugate in that basis, and let $\\mathcal F_d$ be the set of density matrices whose entries in that basis are real. For real parameters $0<\\alpha<1$ and $0<\\beta\\le 1$, define\n\n$$\n\\begin{aligned}\nD_{\\alpha,\\beta}(\\rho\\Vert\\sigma)\n&=\\frac{\\bigl(\\operatorname{tr}(\\rho^\\alpha\\sigma^{1-\\alpha})\\bigr)^\\beta-1}{(\\alpha-1)\\beta},\\\\\nM^H_{\\alpha,\\beta}(\\rho)&=D_{\\alpha,\\beta}(\\rho\\Vert\\bar\\rho),\\\\\nM^E_{\\alpha,\\beta}(\\rho)&=\\inf_{\\sigma\\in\\mathcal F_d}D_{\\alpha,\\beta}(\\rho\\Vert\\sigma).\n\\end{aligned}\n$$\n\nWu and Wu conjecture that for every such dimension, state and parameter pair,\n\n$$\nM^E_{\\alpha,\\beta}(\\rho)\\le M^H_{\\alpha,\\beta}(\\rho).\n$$",
+      "title": "Wu–Wu conjecture on comparing two imaginarity monotones induced by unified relative entropy"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定基、实态集合、谱散度和两个参数区间，要求对任意密度矩阵证明原文给出的比较方向。",
+      "credit": "Chuanfa Wu 与 Zhaoqi Wu 在 arXiv:2506.09799v1 第 4 节例 1 提出猜想。随后登记的 TrureTuring 定理形式化证明同一范围的比较。",
+      "motivation": "该比较用一个指定的逐元素共轭态给出实密度矩阵上优化值的上界，并对每个有限正维数使用同一个不等式。",
+      "statement": "对每个正整数 $d$，在 $\\mathbb C^d$ 中固定一组正交归一基。令 $\\rho$ 为任意密度矩阵，$\\bar\\rho$ 为它在这组基下的逐元素复共轭，$\\mathcal F_d$ 为在这组基下各元素均为实数的密度矩阵集合。对实参数 $0<\\alpha<1$ 和 $0<\\beta\\le 1$，定义\n\n$$\n\\begin{aligned}\nD_{\\alpha,\\beta}(\\rho\\Vert\\sigma)\n&=\\frac{\\bigl(\\operatorname{tr}(\\rho^\\alpha\\sigma^{1-\\alpha})\\bigr)^\\beta-1}{(\\alpha-1)\\beta},\\\\\nM^H_{\\alpha,\\beta}(\\rho)&=D_{\\alpha,\\beta}(\\rho\\Vert\\bar\\rho),\\\\\nM^E_{\\alpha,\\beta}(\\rho)&=\\inf_{\\sigma\\in\\mathcal F_d}D_{\\alpha,\\beta}(\\rho\\Vert\\sigma).\n\\end{aligned}\n$$\n\nWu 与 Wu 猜想，对上述每个维数、密度矩阵和参数对，都有\n\n$$\nM^E_{\\alpha,\\beta}(\\rho)\\le M^H_{\\alpha,\\beta}(\\rho).\n$$",
+      "title": "Wu–Wu 关于统一相对熵诱导的两种虚性单调量的比较猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024705-F4B6-WuWuUnifiedImaginarityMonotoneComparison",
+  "review_scope": {
+    "boundary_cases": "Dimension one, rank-deficient states and beta = 1 are allowed. Dimension zero, alpha = 0, alpha = 1 and beta = 0 are outside the stated domains. The divergence at beta = 1 agrees with Eq. (9).",
+    "correspondence": {
+      "conclusion": "The paper states M^H >= M^E at the same state and parameter pair. The target states the equivalent order with imaginarityE on the left of the less-than-or-equal relation.",
+      "correspondence": "The trace is real and nonnegative for the product of two positive semidefinite spectral powers. Compactness of the real states and continuity of the divergence identify the paper’s minimum with Lean’s real infimum.",
+      "definitions": "The fixed basis and conjugation are on p. 2. Definition 1 and Eqs. (1), (7), (13) and (20) give real states, the spectral divergence and the conjugate and optimized monotones. Target.lean lines 6–26 implement these objects.",
+      "hypotheses": "For every finite positive dimension the state is positive semidefinite with trace one. The real parameters satisfy 0 < alpha < 1 and 0 < beta <= 1, with no full-rank hypothesis.",
+      "reviewer": "site-review-Xz5GLRaGbaQajwRwjeEk3UNo_owiDIerZITMpjuAWwU",
+      "scope": "The theorem claim covers the general question and thereby its qubit instance. The paper supplies a comparison for the one-axis qubit family in Remark 3 and the v1 text leaves the universal comparison as a conjecture.",
+      "source_statement": "Wu and Wu, arXiv:2506.09799v1, section 4, Example 1, p. 14, local page text lines 44–49, first discuss all qubits and then conjecture the comparison for all quantum states."
+    },
+    "dependencies": "Spectral calculus on positive semidefinite matrices gives the positive powers and their continuity. Trace cyclicity and positivity justify taking the real part. The identified infimum is finite and attained in the paper’s optimization.",
+    "domains": "Use the coordinate orthonormal basis of the complex matrix space indexed by Fin d. The input ranges over all density matrices in this space and the infimum ranges over density matrices fixed by entrywise conjugation.",
+    "nonvacuity": "In every allowed dimension I/d is a real density matrix. The allowed parameter intervals contain alpha = 1/2 and beta = 1. The compact free-state domain gives a nonempty bounded range of divergence values.",
+    "preparer": "site-publication-1f7bfe94db7e7268bd39a84423b6bce9093894b0",
+    "reviewer": "site-review-Xz5GLRaGbaQajwRwjeEk3UNo_owiDIerZITMpjuAWwU",
+    "source_sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739",
+    "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chuanfa Wu",
+      "Zhaoqi Wu"
+    ],
+    "locator": "§4, Example 1, p. 14 (printed and PDF), the conjecture paragraph immediately after Remark 3 and before Example 2.",
+    "path": "README.md",
+    "prior_credit": "Wu and Wu posed the comparison for arbitrary quantum states in arXiv:2506.09799v1. Remark 3 treats the qubit family with Bloch vectors (0, r₂, 0).",
+    "revision": "1f7bfe94db7e7268bd39a84423b6bce9093894b0",
+    "sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739"
+  },
+  "source_digest": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739",
+  "sources": {
+    "README.md": {
+      "sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped MatrixOrder Matrix.Norms.L2Operator ComplexOrder NNReal\n\ndef WuWuUnifiedImaginarity.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def WuWuUnifiedImaginarity.entrywiseConj {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  fun i j => star (ρ i j)\n\n/-- Unified relative entropy with spectral matrix powers. -/\nnoncomputable def WuWuUnifiedImaginarity.unifiedDivergence {d : ℕ} (α β : ℝ)\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  (((ρ ^ α * σ ^ (1 - α)).trace.re) ^ β - 1) / ((α - 1) * β)\n\nnoncomputable def WuWuUnifiedImaginarity.imaginarityH {d : ℕ} (α β : ℝ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  WuWuUnifiedImaginarity.unifiedDivergence α β ρ (WuWuUnifiedImaginarity.entrywiseConj ρ)\n\nnoncomputable def WuWuUnifiedImaginarity.imaginarityE {d : ℕ} (α β : ℝ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  sInf {x | ∃ σ, WuWuUnifiedImaginarity.IsDensity σ ∧\n    WuWuUnifiedImaginarity.entrywiseConj σ = σ ∧\n    x = WuWuUnifiedImaginarity.unifiedDivergence α β ρ σ}\n\n/-- Wu and Wu, arXiv:2506.09799v1, §4, Example 1, p. 14. -/\nopen WuWuUnifiedImaginarity in\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 1 ≤ d → ∀ ρ : Matrix (Fin d) (Fin d) ℂ, IsDensity ρ →\n    ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ β ∈ Set.Ioc (0 : ℝ) 1,\n      imaginarityE α β ρ ≤ imaginarityH α β ρ\n",
+    "state": "preparing",
+    "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
+  },
+  "target_id": "proposition"
+}
