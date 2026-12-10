@@ -27,6 +27,35 @@ Chuanfa Wu and Zhaoqi Wu, Two imaginarity monotones induced by unified (α, β)-
 
 A density matrix is positive semidefinite and has trace one. Matrix powers are spectral powers, so singular states are included. The product of the two positive semidefinite factors has real, nonnegative trace. Lean takes its real part to express it as a real scalar. The divergence is continuous in $\sigma$ on the nonempty compact set $\mathcal F_d$, so the infimum equals the minimum in Eq. (20).
 
+## Source attribution
+
+Authors: Chuanfa Wu, Zhaoqi Wu
+
+Location: §4, Example 1, p. 14 (printed and PDF), the conjecture paragraph immediately after Remark 3 and before Example 2.
+
+Wu and Wu posed the comparison for arbitrary quantum states in arXiv:2506.09799v1. Remark 3 treats the qubit family with Bloch vectors (0, r₂, 0).
+
+Previous manuscript commit: `1f7bfe94db7e7268bd39a84423b6bce9093894b0`
+
+## 中文题面
+
+对每个正整数 $d$，在 $\mathbb C^d$ 中固定一组正交归一基。令 $\rho$ 为任意密度矩阵，$\bar\rho$ 为它在这组基下的逐元素复共轭，$\mathcal F_d$ 为在这组基下各元素均为实数的密度矩阵集合。对实参数 $0<\alpha<1$ 和 $0<\beta\le 1$，定义
+
+$$
+\begin{aligned}
+D_{\alpha,\beta}(\rho\Vert\sigma)
+&=\frac{\bigl(\operatorname{tr}(\rho^\alpha\sigma^{1-\alpha})\bigr)^\beta-1}{(\alpha-1)\beta},\\
+M^H_{\alpha,\beta}(\rho)&=D_{\alpha,\beta}(\rho\Vert\bar\rho),\\
+M^E_{\alpha,\beta}(\rho)&=\inf_{\sigma\in\mathcal F_d}D_{\alpha,\beta}(\rho\Vert\sigma).
+\end{aligned}
+$$
+
+Wu 与 Wu 猜想，对上述每个维数、密度矩阵和参数对，都有
+
+$$
+M^E_{\alpha,\beta}(\rho)\le M^H_{\alpha,\beta}(\rho).
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

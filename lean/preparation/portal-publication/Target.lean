@@ -25,8 +25,8 @@ noncomputable def WuWuUnifiedImaginarity.imaginarityE {d : ℕ} (α β : ℝ)
     WuWuUnifiedImaginarity.entrywiseConj σ = σ ∧
     x = WuWuUnifiedImaginarity.unifiedDivergence α β ρ σ}
 
-/-- Wu and Wu, arXiv:2506.09799v1, §4, Example 1, p. 14. -/
 open WuWuUnifiedImaginarity in
+/-- Wu and Wu, arXiv:2506.09799v1, §4, Example 1, p. 14. -/
 def wishpool_target_prop : Prop :=
   ∀ (d : ℕ), 1 ≤ d → ∀ ρ : Matrix (Fin d) (Fin d) ℂ, IsDensity ρ →
     ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ β ∈ Set.Ioc (0 : ℝ) 1,
