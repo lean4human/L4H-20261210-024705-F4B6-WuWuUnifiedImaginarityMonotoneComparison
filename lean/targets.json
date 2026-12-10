@@ -24,6 +24,30 @@
           "value": "该比较用一个可直接指定的共轭态散度，为在所有实态上优化得到的散度提供适用于任意有限维数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one, rank-deficient states and beta = 1 are allowed. Dimension zero, alpha = 0, alpha = 1 and beta = 0 are outside the stated domains. The divergence at beta = 1 agrees with Eq. (9).",
+        "correspondence": {
+          "conclusion": "The paper states M^H >= M^E at the same state and parameter pair. The target states the equivalent order with imaginarityE on the left of the less-than-or-equal relation.",
+          "correspondence": "The trace is real and nonnegative for the product of two positive semidefinite spectral powers. Compactness of the real states and continuity of the divergence identify the paper’s minimum with Lean’s real infimum.",
+          "definitions": "The fixed basis and conjugation are on p. 2. Definition 1 and Eqs. (1), (7), (13) and (20) give real states, the spectral divergence and the conjugate and optimized monotones. Target.lean lines 6–26 implement these objects.",
+          "hypotheses": "For every finite positive dimension the state is positive semidefinite with trace one. The real parameters satisfy 0 < alpha < 1 and 0 < beta <= 1, with no full-rank hypothesis.",
+          "reviewer": "site-review-Xz5GLRaGbaQajwRwjeEk3UNo_owiDIerZITMpjuAWwU",
+          "scope": "The theorem claim covers the general question and thereby its qubit instance. The paper supplies a comparison for the one-axis qubit family in Remark 3 and the v1 text leaves the universal comparison as a conjecture.",
+          "source_statement": "Wu and Wu, arXiv:2506.09799v1, section 4, Example 1, p. 14, local page text lines 44–49, first discuss all qubits and then conjecture the comparison for all quantum states."
+        },
+        "dependencies": "Spectral calculus on positive semidefinite matrices gives the positive powers and their continuity. Trace cyclicity and positivity justify taking the real part. The identified infimum is finite and attained in the paper’s optimization.",
+        "domains": "Use the coordinate orthonormal basis of the complex matrix space indexed by Fin d. The input ranges over all density matrices in this space and the infimum ranges over density matrices fixed by entrywise conjugation.",
+        "evidence": {
+          "audit_sha256": "eccc0ef410a6eb33f71ca03990eec8d282f0904cb0aa86db89f351358aecd4fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86c293aa16b39da0a9c0e2c32f1e9be91e649df04411a2327fd0be70c857b353"
+        },
+        "nonvacuity": "In every allowed dimension I/d is a real density matrix. The allowed parameter intervals contain alpha = 1/2 and beta = 1. The compact free-state domain gives a nonempty bounded range of divergence values.",
+        "preparer": "site-publication-1f7bfe94db7e7268bd39a84423b6bce9093894b0",
+        "reviewer": "site-review-Xz5GLRaGbaQajwRwjeEk3UNo_owiDIerZITMpjuAWwU",
+        "source_sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739",
+        "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
+      },
       "source": {
         "authors": [
           "Chuanfa Wu",
@@ -35,7 +59,7 @@
         "revision": "1f7bfe94db7e7268bd39a84423b6bce9093894b0",
         "sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
     }
   }
