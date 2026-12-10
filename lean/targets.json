@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024705-F4B6-WuWuUnifiedImaginarityMonotoneComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 1$, fix an orthonormal basis of $\\mathbb C^d$. Let $\\rho$ be any density matrix, let $\\bar\\rho$ denote its entrywise complex conjugate in that basis, and let $\\mathcal F_d$ be the set of density matrices whose entries in that basis are real. For real parameters $0<\\alpha<1$ and $0<\\beta\\le 1$, define\n\n$$\n\\begin{aligned}\nD_{\\alpha,\\beta}(\\rho\\Vert\\sigma)\n&=\\frac{\\bigl(\\operatorname{tr}(\\rho^\\alpha\\sigma^{1-\\alpha})\\bigr)^\\beta-1}{(\\alpha-1)\\beta},\\\\\nM^H_{\\alpha,\\beta}(\\rho)&=D_{\\alpha,\\beta}(\\rho\\Vert\\bar\\rho),\\\\\nM^E_{\\alpha,\\beta}(\\rho)&=\\inf_{\\sigma\\in\\mathcal F_d}D_{\\alpha,\\beta}(\\rho\\Vert\\sigma).\n\\end{aligned}\n$$\n\nWu and Wu conjecture that for every such dimension, state and parameter pair,\n\n$$\nM^E_{\\alpha,\\beta}(\\rho)\\le M^H_{\\alpha,\\beta}(\\rho).\n$$",
+          "title": "Wu–Wu conjecture on comparing two imaginarity monotones induced by unified relative entropy",
+          "value": "The comparison bounds the optimized real-state divergence by the divergence to a specified state, the entrywise conjugate, uniformly in the dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，在 $\\mathbb C^d$ 中固定一组正交归一基。令 $\\rho$ 为任意密度矩阵，$\\bar\\rho$ 为它在这组基下的逐元素复共轭，$\\mathcal F_d$ 为在这组基下各元素均为实数的密度矩阵集合。对实参数 $0<\\alpha<1$ 和 $0<\\beta\\le 1$，定义\n\n$$\n\\begin{aligned}\nD_{\\alpha,\\beta}(\\rho\\Vert\\sigma)\n&=\\frac{\\bigl(\\operatorname{tr}(\\rho^\\alpha\\sigma^{1-\\alpha})\\bigr)^\\beta-1}{(\\alpha-1)\\beta},\\\\\nM^H_{\\alpha,\\beta}(\\rho)&=D_{\\alpha,\\beta}(\\rho\\Vert\\bar\\rho),\\\\\nM^E_{\\alpha,\\beta}(\\rho)&=\\inf_{\\sigma\\in\\mathcal F_d}D_{\\alpha,\\beta}(\\rho\\Vert\\sigma).\n\\end{aligned}\n$$\n\nWu 与 Wu 猜想，对上述每个维数、密度矩阵和参数对，都有\n\n$$\nM^E_{\\alpha,\\beta}(\\rho)\\le M^H_{\\alpha,\\beta}(\\rho).\n$$",
+          "title": "Wu–Wu 关于统一相对熵诱导的两种虚性单调量的比较猜想",
+          "value": "该比较用一个可直接指定的共轭态散度，为在所有实态上优化得到的散度提供适用于任意有限维数的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chuanfa Wu",
+          "Zhaoqi Wu"
+        ],
+        "locator": "§4, Example 1, p. 14 (printed and PDF), the conjecture paragraph immediately after Remark 3 and before Example 2.",
+        "path": "README.md",
+        "prior_credit": "Wu and Wu posed the comparison for arbitrary quantum states in arXiv:2506.09799v1. Remark 3 treats the qubit family with Bloch vectors (0, r₂, 0).",
+        "revision": "1f7bfe94db7e7268bd39a84423b6bce9093894b0",
+        "sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739"
+      },
+      "state": "preparing",
+      "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
+    }
+  }
 }
