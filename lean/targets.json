@@ -32,11 +32,11 @@
         "locator": "§4, Example 1, p. 14 (printed and PDF), the conjecture paragraph immediately after Remark 3 and before Example 2.",
         "path": "README.md",
         "prior_credit": "Wu and Wu posed the comparison for arbitrary quantum states in arXiv:2506.09799v1. Remark 3 treats the qubit family with Bloch vectors (0, r₂, 0).",
-        "revision": "1f7bfe94db7e7268bd39a84423b6bce9093894b0",
-        "sha256": "efff319078d8b1ca30f1433fc4ae77c70c46f5e5660b8b1f2b8dac3130ff7739"
+        "revision": "eb01b9bf46cc5bfd779d985f6232a0ccdc3b0038",
+        "sha256": "7132b0699c3362d840455757e96483f4f271eef05c0d7e7eb59143c014df4adb"
       },
       "state": "preparing",
-      "target_digest": "f8ea213f1bdaee9f91f8fdd7bf66e605518526f8bdffbdac64ce6e926e799bbc"
+      "target_digest": "1d98db2280b26cd27b331165bf4c3a18ef7378e5d5e6d022e5394f4be9193664"
     }
   }
 }
