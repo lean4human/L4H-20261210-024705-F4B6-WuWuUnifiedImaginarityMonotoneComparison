@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and rank-deficient density matrices are included. The zero-dimensional space cannot carry a trace-one state.",
+      "clause": "state_domain",
+      "conclusion": "The comparison therefore applies to every density matrix on each finite positive-dimensional Hilbert space in the source reading.",
+      "definitions": "IsDensity unfolds to ρ.PosSemidef ∧ ρ.trace = 1, the coordinate form of a density operator on the given complex Hilbert space.",
+      "dependencies": "The definition uses Mathlib complex matrices, matrix trace and positive semidefiniteness. The conjugation and free-state definitions use the same coordinates.",
+      "hypotheses": "Positive dimension and positivity with trace one are all the state hypotheses. The orthonormal coordinate basis supplies the matrix representation.",
+      "nonvacuity": "For every positive d the normalized identity I/d is positive semidefinite and has trace one, so the state domain is inhabited.",
+      "quantifiers": "The target ranges over each natural d with 1 ≤ d, then over every matrix indexed by Fin d in both dimensions.",
+      "scope_and_credit": "The fixed-basis setting is from Wu and Wu §2, v1 p. 2. The universal state quantifier is their Example 1 conjecture on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a real density matrix the conjugate equals ρ. For a rank-deficient density matrix conjugation still preserves its rank and eligibility.",
+      "clause": "basis_conjugation",
+      "conclusion": "Target line 11 represents the source conjugate ρ* in those coordinates and supplies the same operation for selecting real states.",
+      "definitions": "Complex star is conjugation of the entry ρ i j. The fixed points of this operation are exactly matrices with real entries.",
+      "dependencies": "The coordinate definition depends on Complex star and the matrix indices. In the H monotone it supplies the second argument of the divergence.",
+      "hypotheses": "The orthonormal basis is fixed when representing ρ and its conjugate. Positivity and normalization are preserved by entrywise conjugation.",
+      "nonvacuity": "The normalized identity is fixed by entrywise conjugation and gives a real density matrix for each admitted dimension.",
+      "quantifiers": "The operation acts at every row i and column j for every density matrix on the fixed d-dimensional space.",
+      "scope_and_credit": "Wu and Wu use the conjugate notation on v1 p. 2 and define real states by their entries in Definition 1 and Eq. (1), p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The α endpoints zero and one and the β endpoint zero lie outside the target. The formula includes β equal to one.",
+      "clause": "parameter_range",
+      "conclusion": "The target compares the two values for every admitted pair, including β equal to one.",
+      "definitions": "Set.Ioo (0 : ℝ) 1 means 0 < α < 1, and Set.Ioc (0 : ℝ) 1 means 0 < β ≤ 1.",
+      "dependencies": "The positive exponents α, 1−α and β accommodate zero eigenvalues and zero overlap. The denominator (α−1)β is nonzero.",
+      "hypotheses": "Both parameters obey the same hypotheses in the divergence, in each monotone, and in the statement of the comparison.",
+      "nonvacuity": "The pair α = 1/2 and β = 1 satisfies both interval conditions, and the conditions are independent of the choice of ρ.",
+      "quantifiers": "After choosing d and ρ, the proposition ranges over all real α in the open interval and all real β in the half-open interval.",
+      "scope_and_credit": "The chosen parameter scope is Wu and Wu v1 §4, p. 14, with the same intervals stated for Eqs. (13) and (20).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At β = 1 the expression agrees with Eq. (9). The strictly positive matrix exponents apply to singular states with zero eigenvalues.",
+      "clause": "unified_divergence",
+      "conclusion": "For positive semidefinite factors A and B, tr(AB) = tr(A^(1/2) B A^(1/2)) is real and nonnegative. The real-part projection preserves Eq. (7).",
+      "definitions": "Target line 16 takes the real part of the trace of the product of spectral powers, raises that scalar to β, subtracts one, and divides by (α−1)β.",
+      "dependencies": "The matrix powers use continuous functional calculus in the scoped matrix order. The outer scalar operation is real exponentiation.",
+      "hypotheses": "Both inputs in the monotones are positive semidefinite trace-one matrices. The admitted α and β make the spectral and scalar powers continuous at zero.",
+      "nonvacuity": "Taking both input matrices to be I/d gives overlap one and a finite divergence of zero for every admitted parameter pair.",
+      "quantifiers": "The function takes both state arguments at the same finite dimension and the same real pair α and β throughout the comparison.",
+      "scope_and_credit": "The divergence formula is from Wu and Wu v1 Definition 4, Eqs. (7) and (9), p. 4. The real-trace identification is a correspondence argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real states satisfy entrywiseConj ρ = ρ, so H is zero. Conjugation is also defined for pure and rank-deficient states.",
+      "clause": "conjugate_monotone",
+      "conclusion": "Target lines 18–20 and Eq. (13) give the same real H value with the same normalization and parameter pair.",
+      "definitions": "The definition is D at the ordered pair (ρ, entrywiseConj ρ), matching the power of ρ* in the second position of Eq. (13).",
+      "dependencies": "H depends on the entrywise conjugation and unified-divergence definitions, including their common basis and parameter convention.",
+      "hypotheses": "Entrywise complex conjugation preserves positive semidefiniteness and trace one. Both divergence arguments therefore satisfy the source state conditions.",
+      "nonvacuity": "The normalized identity gives a concrete H evaluation in every admitted dimension, with both divergence arguments equal.",
+      "quantifiers": "For every admitted state and pair the H expression evaluates a single divergence whose second state is fixed by the first.",
+      "scope_and_credit": "This is the first monotone defined by Wu and Wu in v1 §3, Eq. (13), p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Free states may have zero eigenvalues. The exponent 1−α is strictly positive and the trace followed by the β power stays continuous at zero.",
+      "clause": "free_state_infimum",
+      "conclusion": "For fixed ρ, α and β the divergence is continuous on this compact set. Its attained minimum is the infimum in Target lines 24–26.",
+      "definitions": "The set inside sInf contains exactly the divergence values for density matrices fixed by entrywise conjugation, equivalent to real entries by Eq. (1).",
+      "dependencies": "The identification uses finite-dimensional compactness, continuity of spectral powers on [0,1], continuity of real powers on nonnegative inputs and a nonzero denominator.",
+      "hypotheses": "Positive dimension gives a real identity state I/d. The free-state constraints define a closed set, bounded since the state eigenvalues lie in [0,1].",
+      "nonvacuity": "The value at I/d belongs to the set, and continuity on the compact free-state domain makes the real value set bounded below.",
+      "quantifiers": "For a fixed ρ and parameter pair the infimum ranges over the divergence values from every free density matrix σ in the same dimension.",
+      "scope_and_credit": "Wu and Wu define the free states in §2 and use a minimum in Eq. (20), p. 9. The compactness bridge identifies its value with the Lean infimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal claim includes d = 1 and d = 2, as well as singular states and β = 1. The qubit restriction in the preceding sentence follows by setting d = 2.",
+      "clause": "universal_comparison",
+      "conclusion": "The source writes H ≥ E and the target writes E ≤ H. Both assert that the real-state optimization is bounded above by the conjugate-state divergence.",
+      "definitions": "The comparison uses the optimized real-state divergence as E and the conjugate-state divergence as H, exactly the quantities in Eqs. (20) and (13).",
+      "dependencies": "The comparison depends on the two definitions and the minimum-to-infimum bridge. Example 1 supplies the conjecture independently of its displayed evaluations.",
+      "hypotheses": "The full hypotheses are d ≥ 1, a positive semidefinite trace-one ρ, 0 < α < 1 and 0 < β ≤ 1. There is no assumption that ρ is real or invertible.",
+      "nonvacuity": "The normalized identity and the admissible pair (1/2, 1) furnish inputs in every positive dimension. The free competitor I/d makes E meaningful.",
+      "quantifiers": "The final conjecture sentence quantifies over every quantum state and every admitted α and β. Section 2 supplies the arbitrary finite positive dimension.",
+      "scope_and_credit": "Wu and Wu posed the conjecture on p. 14. Remark 3 addresses the Bloch family (0, r₂, 0). The separately cited TrureTuring result covers the registered universal comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "554ac47614eea3a0363c3c1919f02f9a9bb235d370da855defb23b31bce8a569",
+  "repository": "lean4human/L4H-20261210-024705-F4B6-WuWuUnifiedImaginarityMonotoneComparison",
+  "reviewer_operation": "site-review-K_2GKgSFwEPZtkmC140Z6L4NsBM7adlRs7ZGhqYxnvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final conjecture sentence of Example 1, v1 p. 14, supplies universal state and parameter scope and the order H ≥ E. Section 2, Definition 1 and Eq. (1) fix the space, conjugation and free states. Eqs. (7), (13) and (20) specify the divergence and both monotones. The seven anchored clauses cover these dependencies and every hypothesis of the comparison. The real-trace and attained-infimum bridges account for the two changes in representation. The dimension-two question is the restriction of the registered universal conjecture.",
+  "source_digest": "7132b0699c3362d840455757e96483f4f271eef05c0d7e7eb59143c014df4adb",
+  "target_id": "proposition"
+}

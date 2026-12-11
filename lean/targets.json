@@ -24,6 +24,30 @@
           "value": "该比较用一个可直接指定的共轭态散度，为在所有实态上优化得到的散度提供适用于任意有限维数的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and singular states are included. The interval admits β = 1, where Eq. (7) reduces to Eq. (9). Zero dimension, α = 0 or 1, and β = 0 are outside the target.",
+        "correspondence": {
+          "conclusion": "The real-state optimized divergence is at most the conjugate-state divergence. The source writes H ≥ E and the target uses the equivalent order E ≤ H.",
+          "correspondence": "The trace of the product of the two positive semidefinite factors is real and nonnegative. Compactness of the free states and continuity of the divergence make the source minimum equal the real infimum.",
+          "definitions": "Section 2 fixes the basis and the free states. Eq. (7) gives the divergence, Eq. (13) evaluates it at the conjugate state, and Eq. (20) minimizes it over real states.",
+          "hypotheses": "The source covers every finite positive dimension, all positive semidefinite trace-one complex matrices including singular states, 0 < α < 1, and 0 < β ≤ 1.",
+          "reviewer": "site-review-K_2GKgSFwEPZtkmC140Z6L4NsBM7adlRs7ZGhqYxnvY",
+          "scope": "The universal comparison includes the dimension-two question posed immediately before it. Remark 3 treats the Bloch family (0, r₂, 0). The state-conversion question in the introduction concerns different objects.",
+          "source_statement": "Wu and Wu v1, §4, Example 1, p. 14, PDF text lines 47–49. The last sentence conjectures H ≥ E for every quantum state and each stated parameter pair."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix powers via continuous functional calculus, complex trace, real powers and the real infimum. The cited TrureTuring proof is a separate declaration for this target.",
+        "domains": "States are complex Fin d by Fin d matrices expressed in a fixed orthonormal basis. Free states are the density matrices fixed by entrywise conjugation. The divergence and both measures take real values.",
+        "evidence": {
+          "audit_sha256": "3923fb759be9c3daee1f3af56c48591c060e36cae00cb423609196029329f031",
+          "owner_pull_request": 2,
+          "proposal_sha256": "554ac47614eea3a0363c3c1919f02f9a9bb235d370da855defb23b31bce8a569"
+        },
+        "nonvacuity": "In each allowed dimension d the normalized identity is a real density matrix. For every admitted pair the objective is continuous on the nonempty compact free-state set and has an attained real infimum.",
+        "preparer": "site-publication-eb01b9bf46cc5bfd779d985f6232a0ccdc3b0038",
+        "reviewer": "site-review-K_2GKgSFwEPZtkmC140Z6L4NsBM7adlRs7ZGhqYxnvY",
+        "source_sha256": "7132b0699c3362d840455757e96483f4f271eef05c0d7e7eb59143c014df4adb",
+        "target_digest": "1d98db2280b26cd27b331165bf4c3a18ef7378e5d5e6d022e5394f4be9193664"
+      },
       "source": {
         "authors": [
           "Chuanfa Wu",
@@ -35,7 +59,7 @@
         "revision": "eb01b9bf46cc5bfd779d985f6232a0ccdc3b0038",
         "sha256": "7132b0699c3362d840455757e96483f4f271eef05c0d7e7eb59143c014df4adb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d98db2280b26cd27b331165bf4c3a18ef7378e5d5e6d022e5394f4be9193664"
     }
   }
